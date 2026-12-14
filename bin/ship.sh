@@ -178,6 +178,7 @@ step 'Syncing wp.org assets'
 
 rsync -a --delete \
 	--exclude='.svn' \
+	--exclude='.DS_Store' \
 	"${ASSETS_SRC}/" "${SVN_DIR}/assets/"
 
 info "$(find "${SVN_DIR}/assets" -type f -not -path '*/.svn/*' | wc -l | tr -d ' ') files in assets"
