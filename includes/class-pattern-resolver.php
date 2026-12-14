@@ -249,7 +249,8 @@ class Pattern_Resolver {
 			return null;
 		}
 
-		$blocks = parse_blocks( $pattern['content'] );
+		// Trimmed as core trims it, or a file's last newline parses as a block.
+		$blocks = parse_blocks( trim( $pattern['content'] ) );
 
 		if ( $has_content ) {
 			$blocks = self::apply_content( $blocks, $content );
