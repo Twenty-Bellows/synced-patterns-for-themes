@@ -98,7 +98,7 @@ synced pattern instead.
  * Synced: yes
  */
 ?>
-<!-- wp:paragraph {"metadata":{"name":"message","bindings":{"content":{"source":"core/pattern-overrides"}}}} -->
+<!-- wp:paragraph {"metadata":{"name":"message","bindings":{"__default":{"source":"core/pattern-overrides"}}}} -->
 <p>Edit this file and every notice on the site changes with it.</p>
 <!-- /wp:paragraph -->
 ```
@@ -147,13 +147,15 @@ add_filter( 'synced_patterns_for_themes_synced_patterns', function ( $slugs ) {
 
 Patterns, templates, template parts, post content, and patterns inside other
 patterns, to any depth. In the editor, inserting a pattern that uses this gives
-you ordinary editable blocks with the content already in them.
+you ordinary editable blocks with the content already in them. Any synced pattern
+it uses stays a live instance, linked to its file.
 
 ### What can be filled
 
-Whatever WordPress supports for Pattern Overrides — Paragraph and Heading
-(`content`), Image (`url`, `alt`, `title`, `id`), Button (`text`, `url`,
-`linkTarget`, `rel`), and List Item (`content`, in WordPress 7.1 and later).
+Whatever WordPress supports for Pattern Overrides: Paragraph and Heading
+(`content`), Image (`url`, `alt`, `title`, `id`, and `caption` in WordPress 6.9
+and later), Button (`text`, `url`, `linkTarget`, `rel`), List Item (`content`, in
+WordPress 7.1 and later) and Icon (`icon`, in WordPress 7.2 and later).
 
 ## How it works
 

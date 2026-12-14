@@ -381,6 +381,18 @@ class Test_Pattern_Resolver extends Pattern_Test_Case {
 	}
 
 	/**
+	 * Skips a test where core doesn't let a pattern fill a caption.
+	 *
+	 * WordPress 6.9 added the caption to what can be bound, along with the
+	 * function that lists it. Before that the plugin leaves captions alone.
+	 */
+	private function skip_unless_captions_can_be_filled(): void {
+		if ( ! function_exists( 'get_block_bindings_supported_attributes' ) ) {
+			$this->markTestSkipped( 'Captions can be filled from WordPress 6.9.' );
+		}
+	}
+
+	/**
 	 * Emptying a caption takes the `figcaption` with it.
 	 *
 	 * `core/image` only writes the element when there is something to put in
@@ -389,6 +401,8 @@ class Test_Pattern_Resolver extends Pattern_Test_Case {
 	 * editor then reports the block as invalid.
 	 */
 	public function test_empty_caption_removes_the_figcaption() {
+		$this->skip_unless_captions_can_be_filled();
+
 		$slug = $this->register_pattern(
 			'test/photo',
 			'<!-- wp:image {"metadata":{"name":"photo","bindings":{"__default":{"source":"core/pattern-overrides"}}}} -->'
@@ -420,6 +434,8 @@ class Test_Pattern_Resolver extends Pattern_Test_Case {
 	 * A caption that has something in it is still written in place.
 	 */
 	public function test_caption_with_a_value_is_written_into_the_figcaption() {
+		$this->skip_unless_captions_can_be_filled();
+
 		$slug = $this->register_pattern(
 			'test/photo',
 			'<!-- wp:image {"metadata":{"name":"photo","bindings":{"__default":{"source":"core/pattern-overrides"}}}} -->'

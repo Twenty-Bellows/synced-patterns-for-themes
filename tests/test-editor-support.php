@@ -244,6 +244,38 @@ class Test_Editor_Support extends Pattern_Test_Case {
 	}
 
 	/**
+	 * Whitespace around a pattern's content does not cost it its identity.
+	 *
+	 * Core trims a pattern before it parses it. Left in, the newline a pattern
+	 * file ends with parses as a block of its own, and a pattern with more than
+	 * one root block is never marked as an instance.
+	 */
+	public function test_patterns_endpoint_keeps_identity_of_patterns_with_surrounding_whitespace() {
+		$group = static fn( $inner ) => "\n<!-- wp:group -->\n<div class=\"wp-block-group\">" . $inner . "</div>\n<!-- /wp:group -->\n";
+
+		$plain  = $this->register_pattern( 'test/plain', $group( '<!-- wp:paragraph --><p>Plain</p><!-- /wp:paragraph -->' ) );
+		$filled = $this->register_pattern( 'test/filled', $group( $this->bound_heading() ) );
+
+		$plain_page  = $this->register_pattern( 'test/plain-page', $this->pattern_block( $plain ) );
+		$filled_page = $this->register_pattern(
+			'test/filled-page',
+			$this->pattern_block( $filled, array( 'headline' => array( 'content' => 'From the page pattern' ) ) )
+		);
+
+		$patterns = $this->request_patterns();
+
+		foreach ( array(
+			$plain_page  => $plain,
+			$filled_page => $filled,
+		) as $page => $nested ) {
+			$blocks = parse_blocks( $this->find_pattern( $patterns, $page )['content'] );
+
+			$this->assertCount( 1, $blocks, "{$nested} should be inlined as its one block." );
+			$this->assertSame( $nested, $blocks[0]['attrs']['metadata']['patternName'] ?? null, "{$nested} should still read as a pattern." );
+		}
+	}
+
+	/**
 	 * A template keeps its synced references for the editor as well.
 	 */
 	public function test_template_keeps_synced_references_for_the_editor() {

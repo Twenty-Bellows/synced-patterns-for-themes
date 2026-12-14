@@ -2,9 +2,9 @@
 Contributors:      twentybellows, pbking
 Tags:              patterns, block patterns, synced patterns, block bindings, themes
 Requires at least: 6.8
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        2.0.1
+Stable tag:        2.0.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,17 +101,19 @@ Patterns, templates, template parts, post content, and patterns inside other
 patterns, to any depth.
 
 Inserting an ordinary pattern that fills another gives you plain editable blocks
-with the right content already in them. Inserting one marked `Synced: yes` gives
-you a live instance instead, still linked to its file.
+with the right content already in them. A pattern marked `Synced: yes` is a live
+instance instead, still linked to its file, whether you insert it yourself or it
+arrives inside another pattern.
 
 = What can be filled =
 
 The blocks and attributes WordPress supports for Pattern Overrides:
 
-* Paragraph and Heading — `content`
-* Image — `url`, `alt`, `title`, `id`
-* Button — `text`, `url`, `linkTarget`, `rel`
-* List Item — `content` (WordPress 7.1 and later)
+* Paragraph and Heading: `content`
+* Image: `url`, `alt`, `title`, `id`, and `caption` (WordPress 6.9 and later)
+* Button: `text`, `url`, `linkTarget`, `rel`
+* List Item: `content` (WordPress 7.1 and later)
+* Icon: `icon` (WordPress 7.2 and later)
 
 The list is core's, not this plugin's, so it grows as core's does.
 
@@ -189,6 +191,21 @@ design pattern's own content.
 
 == Changelog ==
 
+= 2.0.2 =
+* Fixed: a synced pattern that's part of another pattern stays linked when you
+  insert that pattern. It used to arrive as a copy, so later changes to its file
+  never reached the page.
+* Fixed: a synced pattern placed in a template is a live instance in the Site
+  Editor, and saving the template keeps it linked. It used to open as a copy, and
+  saving stored that copy.
+* Fixed: synced patterns kept in folders inside the theme's `patterns` folder are
+  found.
+* Fixed: filling an image's caption with nothing removes the caption, so the
+  editor no longer reports the image as invalid.
+* Fixed: a pattern that fills another keeps that pattern's name in the List View
+  when its file starts or ends with a blank line.
+* Tested with WordPress 7.2.
+
 = 2.0.1 =
 * Does not load when Pattern Builder 2.0+ is active.
 * The cached synced-pattern lookup is flushed when the theme is switched.
@@ -220,6 +237,9 @@ design pattern's own content.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+Synced patterns stay linked when they're part of another pattern or a template. Anything you inserted with an earlier version stays the copy it already is, so insert it again to link it.
 
 = 2.0.0 =
 A rewrite. Theme patterns are no longer copied into the database: `Synced: yes`
